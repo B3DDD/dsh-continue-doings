@@ -2,7 +2,7 @@
 
 > **记住还没收尾的会话。** 把“还有什么在等我”从头脑里卸载到 DSH 会话列表。
 
-[![npm](https://img.shields.io/npm/v/dsh-open-items.svg)](https://www.npmjs.com/package/dsh-open-items) ![License: MIT](https://img.shields.io/badge/license-MIT-3157f5.svg) ![DSH plugin](https://img.shields.io/badge/DSH-plugin-131722.svg)
+![License: MIT](https://img.shields.io/badge/license-MIT-3157f5.svg) ![DSH plugin](https://img.shields.io/badge/DSH-plugin-131722.svg)
 
 ![Open Items：蓝色开环标记、紫色手动进行中灯与自动下一步悬停卡](assets/cover.png)
 
@@ -53,14 +53,11 @@ Agent 通过 `open_items` 工具登记“需要你决策、动手或等待外部
 ## 安装
 
 ```sh
-# 从 npm 安装（发布后 24 小时内建议显式指定版本）
-dsh plugin add dsh-open-items@0.2.0
-
-# 或从 GitHub 安装
+# 从 GitHub 安装
 dsh plugin add github:B3DDD/dsh-open-items
 ```
 
-也可以在 **DSH → 插件 → 添加插件** 中填写本仓库地址。启用 **Open Items** 后，工具、界面与自动扫描同时生效。
+也可以下载 [v0.2.0 Release](https://github.com/B3DDD/dsh-open-items/releases/tag/v0.2.0) 中的预构建 tarball，或在 **DSH → 插件 → 添加插件** 中填写本仓库地址。启用 **Open Items** 后，工具、界面与自动扫描同时生效。
 
 ## 使用
 
