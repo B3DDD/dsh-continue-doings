@@ -2,7 +2,7 @@
 
 > **把还要继续做的事留在视野里。** 手动待办、手动进行中，以及最新回答里的下一步，都在 DSH 会话列表上。
 
-![License: MIT](https://img.shields.io/badge/license-MIT-3157f5.svg) ![DSH plugin](https://img.shields.io/badge/DSH-plugin-131722.svg)
+[![npm](https://img.shields.io/npm/v/dsh-continue-doings.svg)](https://www.npmjs.com/package/dsh-continue-doings) ![License: MIT](https://img.shields.io/badge/license-MIT-3157f5.svg) ![DSH plugin](https://img.shields.io/badge/DSH-plugin-131722.svg)
 
 ![Continue-doings：蓝色开环标记、紫色手动进行中灯与自动下一步悬停卡](assets/cover.png)
 
@@ -55,7 +55,10 @@ Agent 通过 `open_items` 工具登记“需要你决策、动手或等待外部
 ## 安装
 
 ```sh
-# 从 GitHub 安装
+# 从 npm 安装（发布后 24 小时内建议显式指定版本）
+dsh plugin add dsh-continue-doings@0.2.0
+
+# 或从 GitHub 安装
 dsh plugin add github:B3DDD/dsh-continue-doings
 ```
 
