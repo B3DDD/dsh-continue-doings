@@ -1,16 +1,18 @@
-# Open Items · 未完成事项
+# Continue-doings
 
-> **记住还没收尾的会话。** 把“还有什么在等我”从头脑里卸载到 DSH 会话列表。
+> **把还要继续做的事留在视野里。** 手动待办、手动进行中，以及最新回答里的下一步，都在 DSH 会话列表上。
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-3157f5.svg) ![DSH plugin](https://img.shields.io/badge/DSH-plugin-131722.svg)
 
-![Open Items：蓝色开环标记、紫色手动进行中灯与自动下一步悬停卡](assets/cover.png)
+![Continue-doings：蓝色开环标记、紫色手动进行中灯与自动下一步悬停卡](assets/cover.png)
 
 未读绿点会在打开会话后熄灭，待审批橙色也只说明“现在有东西要批”。但有些会话你关掉它去等一封外部审批，可能一两天后才回来；有些会话是你此刻正在主动推进；还有些会话的最新回答结尾已经写了下一步，你却要翻进去才想得起来。
 
-Open Items 是给 **DeepSeek Harness（DSH）** 的社区插件：它把“还没收尾”留在会话列表上，并用同一张原生黑色悬停卡给出**手动登记的事项**和**从最新回答结尾自动识别的下一步**。
+Continue-doings 是给 **DeepSeek Harness（DSH）** 的社区插件：它把“还没收尾”留在会话列表上，并用同一张原生黑色悬停卡给出**手动登记的事项**和**从最新回答结尾自动识别的下一步**。
 
 当前版本 `0.2.0`，面向 DSH `0.4.0-rc.1`（`engines.dsh: ^0.4.0-rc.1`），MIT 开源。
+
+> 当前统一使用 **Continue-doings**；为了不丢失已有登记，内部工具名（`open_items`）、API 路径与状态目录继续沿用旧标识。
 
 ## 为什么需要它
 
@@ -21,22 +23,22 @@ Open Items 是给 **DeepSeek Harness（DSH）** 的社区插件：它把“还�
 
 ## 它做什么
 
-### 1. 等你处理（手动 Open Items）
+### 1. 等你处理（手动 Continue-doings）
 
-Agent 通过 `open_items` 工具登记“需要你决策、动手或等待外部结果”的下一件事。会话行安静下来后，标题前会持续显示蓝色 Open Items 开环标记；悬停复用 DSH 原生黑色悬停卡，显示最新事项、类型与剩余数量。
+Agent 通过 `open_items` 工具登记“需要你决策、动手或等待外部结果”的下一件事。会话行安静下来后，标题前会持续显示蓝色 Continue-doings 开环标记；悬停复用 DSH 原生黑色悬停卡，显示最新事项、类型与剩余数量。
 
-悬停卡里的“完成 / 取消事项”会显式关闭事项；仅打开、阅读、刷新或重启不会清除。会话的“…”菜单也提供“完成待办 / 取消待办”与“添加 Open Items”等不依赖悬停的入口。
+悬停卡里的“完成 / 取消事项”会显式关闭事项；仅打开、阅读、刷新或重启不会清除。会话的“…”菜单也提供“完成待办 / 取消待办”与“添加 Continue-doings”等不依赖悬停的入口。
 
 ### 2. 手动进行中（紫色小灯）
 
-置顶按钮左侧有一个可点亮的紫色灯形按钮。点亮后，会话行时间之后会常驻一枚带柔和光晕的小灯；再次点击熄灭。它只由你手动控制，不代表 Agent 正在运行，不改变置顶、排序或 Open Items。界面语文案明确写作“手动进行中”，避免与 DSH 原生的“进行中”运行状态混淆。
+置顶按钮左侧有一个可点亮的紫色灯形按钮。点亮后，会话行时间之后会常驻一枚带柔和光晕的小灯；再次点击熄灭。它只由你手动控制，不代表 Agent 正在运行，不改变置顶、排序或 Continue-doings。界面语文案明确写作“手动进行中”，避免与 DSH 原生的“进行中”运行状态混淆。
 
 ### 3. 最新回答的下一步（自动）
 
 后台只检查最近 7 天内活跃的顶层会话，读取最新助手回答的结尾段落。若结尾明确包含“下一步 / 接下来 / 等你确认 / 等待外部结果 / 需要你决定 / 把资料发我”等行动或确认信号，悬停卡会自动增加“最新回答的下一步”区块，展示段落标题和前几步摘要。
 
 - 显示“已完成 / 全部完成 / 无需进一步操作”或只是客套式“如需帮助请告诉我”的回答不会进入黑框。
-- 自动提示不会额外增加会话行颜色角标，也不会改动手动 Open Items。
+- 自动提示不会额外增加会话行颜色角标，也不会改动手动 Continue-doings。
 - 用户发出新消息而助手尚未回复时，旧的自动提示会暂时隐藏，待新回答落盘后重新判断。
 - 自动提示是只读派生缓存，不写入状态文件；插件重启后重新扫描。
 
@@ -46,7 +48,7 @@ Agent 通过 `open_items` 工具登记“需要你决策、动手或等待外部
 
 ![WorkBuddy 会话悬停卡自动显示“最新回答的下一步”](assets/auto-next-step.png)
 
-手动 Open Items（蓝色开环、事项类型、完成 / 取消与剩余数量）：
+手动 Continue-doings（蓝色开环、事项类型、完成 / 取消与剩余数量）：
 
 ![会话悬停卡显示手动登记的事项与完成、取消按钮](assets/manual-open-items.png)
 
@@ -54,14 +56,14 @@ Agent 通过 `open_items` 工具登记“需要你决策、动手或等待外部
 
 ```sh
 # 从 GitHub 安装
-dsh plugin add github:B3DDD/dsh-open-items
+dsh plugin add github:B3DDD/dsh-continue-doings
 ```
 
-也可以下载 [v0.2.0 Release](https://github.com/B3DDD/dsh-open-items/releases/tag/v0.2.0) 中的预构建 tarball，或在 **DSH → 插件 → 添加插件** 中填写本仓库地址。启用 **Open Items** 后，工具、界面与自动扫描同时生效。
+也可以下载 [v0.2.0 Release](https://github.com/B3DDD/dsh-continue-doings/releases/tag/v0.2.0) 中的预构建 tarball，或在 **DSH → 插件 → 添加插件** 中填写本仓库地址。启用 **Continue-doings** 后，工具、界面与自动扫描同时生效。
 
 ## 使用
 
-1. 在 DSH **Plugins** 中启用 **Open Items**。
+1. 在 DSH **Plugins** 中启用 **Continue-doings**。
 2. 在会话里对 Agent 说清你在等什么，例如“记一下，等法务审批结果回来再继续”；Agent 会用 `open_items` 登记。你也可以直接说“把这件事标为进行中”，但进行中的灯只在界面手动点亮。
 3. 鼠标移到会话行上：在悬停卡里读完下一步，可以点“完成 / 取消事项”关闭最新事项；在同一行的操作按钮里，可以点亮或熄灭“手动进行中”。
 4. 键盘、读屏和触屏用户可在会话的“…”菜单里读到最新事项并直接“完成待办 / 取消待办”，也可切换“手动进行中”，不依赖悬停卡。
@@ -83,7 +85,7 @@ dsh plugin add github:B3DDD/dsh-open-items
 
 ## 架构
 
-![Open Items 架构：显式登记与自动检测共享只读视图，客户端只读状态并写回手动操作](docs/architecture.svg)
+![Continue-doings 架构：显式登记与自动检测共享只读视图，客户端只读状态并写回手动操作](docs/architecture.svg)
 
 Host 插件负责工具、持久化状态、只读自动扫描和 HTTP API；Client 模块只负责会话行的标记 / 小灯和悬停卡区块。自动建议带独立的 `suggestionsRevision`，不会改变手动状态的 `revision`。
 

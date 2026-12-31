@@ -4,11 +4,11 @@
 
 DSH's unread and pending-approval colors tell the user that a conversation has new activity now, but they clear once the conversation is opened. A user who leaves a long conversation for a day or two — waiting for an external approval, a third-party reply, or a decision — loses the only list-level reminder that work is still unfinished. They must rely on memory to find the conversation again, and cannot see which conversations they deliberately intend to keep working on.
 
-Open Items adds a persistent, user-controlled layer to the session list: it remembers what still waits for the user and lets the user light up the lines they are actively pushing forward, without replacing unread or approval state.
+Continue-doings adds a persistent, user-controlled layer to the session list: it remembers what still waits for the user and lets the user light up the lines they are actively pushing forward, without replacing unread or approval state.
 
 ## What Changes
 
-- Add the `Open Items` plugin bundle with a Host half and a native Web Client half.
+- Add the `Continue-doings` plugin bundle with a Host half and a native Web Client half.
 - Register pending user decisions/actions from conversations through the `open_items` agent tool; show a persistent leading marker once the row's own higher-priority status is quiet.
 - Reuse the native Session-row hover card to show the latest open item, its type, and the remaining count.
 - Let the user complete or cancel an item from the hover card; the agent closes items through the same service.

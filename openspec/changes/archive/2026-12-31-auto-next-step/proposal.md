@@ -2,7 +2,7 @@
 
 ## Why
 
-The native hover card already shows active automation tasks, and Open Items now adds explicitly registered pending actions. The user still loses the most common signal: the closing paragraph of the latest assistant answer often says “下一步…”, waits for a confirmation, or names an external result, while conversations whose answers are complete say so and need no follow-up. Requiring the user to hover or remember every recent conversation defeats the attention-bandwidth value.
+The native hover card already shows active automation tasks, and Continue-doings now adds explicitly registered pending actions. The user still loses the most common signal: the closing paragraph of the latest assistant answer often says “下一步…”, waits for a confirmation, or names an external result, while conversations whose answers are complete say so and need no follow-up. Requiring the user to hover or remember every recent conversation defeats the attention-bandwidth value.
 
 ## What Changes
 
@@ -10,8 +10,8 @@ The native hover card already shows active automation tasks, and Open Items now 
 - Extract the current surface's latest assistant answer and inspect its closing section.
 - Show an independent, non-interactive “Next step from the latest answer / 最新回答的下一步” block in the native hover card when the closing section states an action, waiting dependency, or user decision.
 - Exclude completed / no-further-action / courtesy-only answers; a pending user message hides the old answer's suggestion until a new answer arrives.
-- Expose automatic suggestions with a separate `suggestionsRevision` so they can update without changing persisted Open Items state.
-- Keep manual Open Items unchanged, add no extra row marker for automatic suggestions, and bump the plugin to 0.2.0.
+- Expose automatic suggestions with a separate `suggestionsRevision` so they can update without changing persisted Continue-doings state.
+- Keep manual Continue-doings unchanged, add no extra row marker for automatic suggestions, and bump the plugin to 0.2.0.
 
 ## Capabilities
 
@@ -21,7 +21,7 @@ The native hover card already shows active automation tasks, and Open Items now 
 
 ### Modified Capabilities
 
-None; manual Open Items and the in-progress lamp retain their existing contracts.
+None; manual Continue-doings and the in-progress lamp retain their existing contracts.
 
 ## Impact
 

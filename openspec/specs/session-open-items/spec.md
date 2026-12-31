@@ -22,41 +22,41 @@ The system SHALL provide an agent-callable operation that explicitly registers a
 - **THEN** no open item is added to that conversation
 
 ### Requirement: Persistent conversation marker
-While a conversation has at least one open item and its own higher-priority status is quiet, the sidebar SHALL show an Open Items marker in the leading status position before the conversation title. Unread, pending-interaction, and live-activity states SHALL retain priority. The marker SHALL NOT be removed by opening or reading the conversation.
+While a conversation has at least one open item and its own higher-priority status is quiet, the sidebar SHALL show an Continue-doings marker in the leading status position before the conversation title. Unread, pending-interaction, and live-activity states SHALL retain priority. The marker SHALL NOT be removed by opening or reading the conversation.
 
 #### Scenario: Marker follows the quiet row
 - **WHEN** a conversation has an open item and no unread, pending-interaction, or live-activity state
-- **THEN** its sidebar row shows the Open Items marker in the leading status position
+- **THEN** its sidebar row shows the Continue-doings marker in the leading status position
 
 #### Scenario: Native status keeps priority
 - **WHEN** a conversation has an open item and also has an unread, pending-interaction, or live-activity state
-- **THEN** the native state indication remains visible and the Open Items marker does not replace it
+- **THEN** the native state indication remains visible and the Continue-doings marker does not replace it
 
 #### Scenario: Reading does not clear the marker
 - **WHEN** the user opens and reads a marked conversation and then returns the row to a quiet state
-- **THEN** the conversation still has its open item and the Open Items marker is still shown
+- **THEN** the conversation still has its open item and the Continue-doings marker is still shown
 
 ### Requirement: Hover-card summary without a custom overlay
-When the user hovers a marked conversation row, the automatic hover card SHALL show an Open Items section between the row's relative time and trailing status line. It SHALL show the most recently registered or updated open item's kind and action summary, and when more than one item is open, the number of additional items. Native title, path, time, and status content SHALL remain intact. Without open items, the section SHALL be absent and leave no empty gap.
+When the user hovers a marked conversation row, the automatic hover card SHALL show an Continue-doings section between the row's relative time and trailing status line. It SHALL show the most recently registered or updated open item's kind and action summary, and when more than one item is open, the number of additional items. Native title, path, time, and status content SHALL remain intact. Without open items, the section SHALL be absent and leave no empty gap.
 
 #### Scenario: Latest item appears in the native card
 - **WHEN** the user hovers a row with two open items, the newer being "决定是否采用方案 B" of kind "decision"
 - **THEN** the native hover card shows that summary and kind, and indicates that one more item is also open
 
 #### Scenario: Host content is preserved
-- **WHEN** the Open Items section is shown in a hover card
+- **WHEN** the Continue-doings section is shown in a hover card
 - **THEN** the conversation title, workspace path, relative time, and trailing status line remain present and unchanged
 
 #### Scenario: No empty section
 - **WHEN** the user hovers a conversation with no open items
-- **THEN** the hover card contains no Open Items section and no extra empty space for it
+- **THEN** the hover card contains no Continue-doings section and no extra empty space for it
 
 ### Requirement: Explicit completion and cancellation
 An open item SHALL leave the active list only after an explicit completion or cancellation, either chosen by the user in the hover card or requested through the agent operation. When the last open item leaves, the persistent marker SHALL disappear promptly. Opening, reading, refreshing, or restarting SHALL NOT complete or cancel an item.
 
 #### Scenario: User completes the last item
 - **WHEN** the user activates the complete control for the only open item
-- **THEN** the item leaves the active list and the Open Items marker disappears
+- **THEN** the item leaves the active list and the Continue-doings marker disappears
 
 #### Scenario: Agent closes an item
 - **WHEN** the user reports that the pending approval has arrived and the agent cancels or completes that item by identifier
@@ -67,11 +67,11 @@ An open item SHALL leave the active list only after an explicit completion or ca
 - **THEN** every previously open item remains open
 
 ### Requirement: Durable per-conversation recovery
-Open items SHALL be stored per conversation in plugin-owned durable storage and restored after a browser refresh or application restart. Archived conversations SHALL follow the host's hiding behavior while retaining their open items; unarchiving SHALL restore the items and marker. Missing or unreadable plugin data SHALL degrade to no Open Items marker without blocking the sidebar or opening conversations.
+Open items SHALL be stored per conversation in plugin-owned durable storage and restored after a browser refresh or application restart. Archived conversations SHALL follow the host's hiding behavior while retaining their open items; unarchiving SHALL restore the items and marker. Missing or unreadable plugin data SHALL degrade to no Continue-doings marker without blocking the sidebar or opening conversations.
 
 #### Scenario: Restart restores items
 - **WHEN** DSH restarts and the stored data is valid
-- **THEN** each conversation's open items and its Open Items marker are restored
+- **THEN** each conversation's open items and its Continue-doings marker are restored
 
 #### Scenario: Archive and unarchive
 - **WHEN** a conversation with open items is archived and later unarchived
@@ -79,19 +79,19 @@ Open items SHALL be stored per conversation in plugin-owned durable storage and 
 
 #### Scenario: Unreadable plugin data
 - **WHEN** the plugin's stored data cannot be read or parsed
-- **THEN** the sidebar and conversation opening still work and no Open Items marker is shown from that unreadable data
+- **THEN** the sidebar and conversation opening still work and no Continue-doings marker is shown from that unreadable data
 
-### Requirement: Localized and accessible Open Items UI
-The Open Items marker, hover section, kind labels, and completion/cancellation controls SHALL follow the active DSH language (at least Simplified Chinese and English), use theme-appropriate colors, have accessible names, and be operable by keyboard or assistive technology when the hover card is open. They SHALL NOT make a narrow sidebar's conversation title unreadable or create horizontal scrolling.
+### Requirement: Localized and accessible Continue-doings UI
+The Continue-doings marker, hover section, kind labels, and completion/cancellation controls SHALL follow the active DSH language (at least Simplified Chinese and English), use theme-appropriate colors, have accessible names, and be operable by keyboard or assistive technology when the hover card is open. They SHALL NOT make a narrow sidebar's conversation title unreadable or create horizontal scrolling.
 
 #### Scenario: Language and theme switch
 - **WHEN** the user switches between Simplified Chinese and English or between light and dark themes
-- **THEN** Open Items text and markers remain readable and correctly labeled without reinstalling the plugin
+- **THEN** Continue-doings text and markers remain readable and correctly labeled without reinstalling the plugin
 
 #### Scenario: Keyboard or assistive use
 - **WHEN** the hover card is open for a conversation with an open item
 - **THEN** its close control has an accessible name and can be activated without a pointer, with visible feedback
 
 #### Scenario: Narrow sidebar
-- **WHEN** the sidebar is at its narrow supported width and a row shows the Open Items marker
+- **WHEN** the sidebar is at its narrow supported width and a row shows the Continue-doings marker
 - **THEN** the title is still readable with its normal truncation and no horizontal scrollbar is introduced by the marker

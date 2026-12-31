@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-open-items',
+  id: 'dsh-continue-doings',
   factory(require) {
     const React = require('react')
     const { Fragment, createElement: h, useEffect, useSyncExternalStore } = React
@@ -12,7 +12,7 @@ window.__ModuleLoader__.load({
 
     const DICTIONARIES = {
       zh: {
-        'mark.aria': 'Open Items：{count} 件待你处理',
+        'mark.aria': 'Continue-doings：{count} 件待你处理',
         'hover.title': '等你处理',
         'auto.title': '最新回答的下一步',
         'auto.badge': '自动',
@@ -40,7 +40,7 @@ window.__ModuleLoader__.load({
         'error.notFound': '这条事项已不存在，列表已刷新。',
       },
       en: {
-        'mark.aria': 'Open Items: {count} waiting on you',
+        'mark.aria': 'Continue-doings: {count} waiting on you',
         'hover.title': 'Waiting on you',
         'auto.title': 'Next step from the latest answer',
         'auto.badge': 'Auto',
@@ -212,10 +212,10 @@ window.__ModuleLoader__.load({
 
     function applyPayload(payload, force = false) {
       if (!payload || payload.ok === false || typeof payload.bootId !== 'string') {
-        throw new Error('Open Items state response is invalid.')
+        throw new Error('Continue-doings state response is invalid.')
       }
       if (typeof payload.revision !== 'number' || !Number.isFinite(payload.revision)) {
-        throw new Error('Open Items revision is invalid.')
+        throw new Error('Continue-doings revision is invalid.')
       }
       const suggestionsRevision = Number.isFinite(payload.suggestionsRevision) ? payload.suggestionsRevision : 0
       const sameBoot = snapshot.bootId === payload.bootId
@@ -241,7 +241,7 @@ window.__ModuleLoader__.load({
       })
       const payload = await response.json().catch(() => null)
       if (!response.ok || !payload || payload.ok !== true) {
-        const error = new Error(payload?.error?.message || `Open Items read failed (${response.status}).`)
+        const error = new Error(payload?.error?.message || `Continue-doings read failed (${response.status}).`)
         error.code = payload?.error?.code || 'action_failed'
         throw error
       }
@@ -272,7 +272,7 @@ window.__ModuleLoader__.load({
       })
       const payload = await response.json().catch(() => null)
       if (!response.ok || !payload || payload.ok !== true) {
-        const error = new Error(payload?.error?.message || `Open Items update failed (${response.status}).`)
+        const error = new Error(payload?.error?.message || `Continue-doings update failed (${response.status}).`)
         error.code = payload?.error?.code || 'action_failed'
         throw error
       }

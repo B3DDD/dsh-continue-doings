@@ -2,7 +2,7 @@
 
 ## Context
 
-See `proposal.md` and `specs/session-next-step-suggestions/spec.md`. The manual Open Items / in-progress bundle is installed and accepted at 0.1.0; this change adds an automatic, read-only hover-card suggestion source without touching persisted manual state.
+See `proposal.md` and `specs/session-next-step-suggestions/spec.md`. The manual Continue-doings / in-progress bundle is installed and accepted at 0.1.0; this change adds an automatic, read-only hover-card suggestion source without touching persisted manual state.
 
 ## Goals / Non-Goals
 
@@ -10,7 +10,7 @@ See `proposal.md` and `specs/session-next-step-suggestions/spec.md`. The manual 
 
 - Cheap, local, no-LLM detection of the latest answer's closing next step for recent top-level conversations.
 - No stale suggestions after a new user message, no suggestions for completed answers or courtesy-only offers.
-- Reuse native hover-card slots and tokens; preserve manual Open Items ordering and behavior.
+- Reuse native hover-card slots and tokens; preserve manual Continue-doings ordering and behavior.
 
 **Non-Goals:**
 
@@ -35,9 +35,9 @@ Alternative: classify with the primary LLM. Rejected for cost, latency, and priv
 
 ### 3. Separate API/UI channel
 
-The Host HTTP state payload gains `suggestions` (map by session id) and `suggestionsRevision` (in-memory counter). The persisted Open Items `revision` is untouched. Client `applyPayload()` accepts a payload when either revision changes, sends both through a shared sanitizer, and renders a second hover section from `snap.suggestions[sessionId]`.
+The Host HTTP state payload gains `suggestions` (map by session id) and `suggestionsRevision` (in-memory counter). The persisted Continue-doings `revision` is untouched. Client `applyPayload()` accepts a payload when either revision changes, sends both through a shared sanitizer, and renders a second hover section from `snap.suggestions[sessionId]`.
 
-The Client hover component now returns a stack: manual Open Items section when present, then an automatic `<section data-open-items-auto>` with localized title/auto badge, optional heading, and bounded summary. It uses hover-card tokens, adds no buttons, and returns null when both sources are empty. Manual Open Items remain first.
+The Client hover component now returns a stack: manual Continue-doings section when present, then an automatic `<section data-open-items-auto>` with localized title/auto badge, optional heading, and bounded summary. It uses hover-card tokens, adds no buttons, and returns null when both sources are empty. Manual Continue-doings remain first.
 
 ## Risks / Trade-offs
 

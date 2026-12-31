@@ -17,7 +17,7 @@ The target is DSH Desktop `0.4.0-rc.2`. Live slot inspection and installed sourc
 **Goals:**
 
 - Keep both user-visible states independently persistent per conversation and visible without activating a conversation.
-- Give the agent and the UI one shared operation layer for Open Items, while keeping the in-progress flag strictly user-controlled.
+- Give the agent and the UI one shared operation layer for Continue-doings, while keeping the in-progress flag strictly user-controlled.
 - Use only native slots, theme tokens, locale copy, and existing interaction patterns.
 - Degrade safely on corrupt or missing data and surface failed UI mutations.
 
@@ -31,7 +31,7 @@ The target is DSH Desktop `0.4.0-rc.2`. Live slot inspection and installed sourc
 
 ### 1. Bundle and module layout
 
-Use package name `dsh-open-items`, row id `open-items`, with a package-root Host entry (`index.js` plus `lib/`) and a single Client module (`client.js`). Locale metadata, icon, and a one-image detail document are package resources. This mirrors the installed local-plugin pattern, avoids a toolchain, and makes the bundle directly installable from its directory.
+Use package name `dsh-continue-doings`, row id `open-items`, with a package-root Host entry (`index.js` plus `lib/`) and a single Client module (`client.js`). Locale metadata, icon, and a one-image detail document are package resources. This mirrors the installed local-plugin pattern, avoids a toolchain, and makes the bundle directly installable from its directory.
 
 Alternative: compile a TypeScript/React bundle with DSH Client tooling. Rejected because the first version is small and raw JS plus `React.createElement` already has verified local precedent; adding build tooling would add unneeded dependencies and steps.
 
@@ -73,7 +73,7 @@ Client registrations:
 
 | Slot | Id / order | Purpose |
 |---|---|---|
-| `sidebar.session.row.leading` | `open-items-mark`, order 20 | Persistent Open Items ring; host handles idle-only mounting and priority. |
+| `sidebar.session.row.leading` | `open-items-mark`, order 20 | Persistent Continue-doings ring; host handles idle-only mounting and priority. |
 | `sidebar.session.row.hover` | `open-items-hover`, order 20 | Latest item, extra count, complete/cancel controls in the native black card. |
 | `sidebar.workspaces.session.row.action` | `open-items-toggle`, order 150 | Clickable lamp between `archive` (100) and `pin` (200); pin remains rightmost. |
 | `sidebar.session.row.trailing` | `open-items-active`, order 20 | Lit lamp before the host's pin marker. |
@@ -85,8 +85,8 @@ Each component addresses state by `sessionId` only and never retains or activate
 
 ### 6. Visual and accessibility system
 
-- Open Items mark: a small open-loop/ring glyph in DSH's business blue (`--dsw-alias-state-business-primary`), distinct from the status dot and readable in both themes; the row hover summary uses the host's hover-card palette and typography tokens, with blue accents on the dark card.
-- In-progress lamp: custom flame SVG. Unlit is a quiet outline in the row action color; lit uses DSH's violet `--dsw-alias-state-done-primary` with a soft, token-derived halo/glow, visually distinct from blue Open Items, amber approvals, and the neutral pin glyph. UI copy qualifies the feature as “手动进行中” / “manual In progress” so it is not confused with DSH's native agent-activity footer. The accessible name, `aria-pressed`, and `title` describe current state and next action. The lit marker includes an accessible label and stops row activation. Reduced motion turns off transitions; no flashing is required.
+- Continue-doings mark: a small open-loop/ring glyph in DSH's business blue (`--dsw-alias-state-business-primary`), distinct from the status dot and readable in both themes; the row hover summary uses the host's hover-card palette and typography tokens, with blue accents on the dark card.
+- In-progress lamp: custom flame SVG. Unlit is a quiet outline in the row action color; lit uses DSH's violet `--dsw-alias-state-done-primary` with a soft, token-derived halo/glow, visually distinct from blue Continue-doings, amber approvals, and the neutral pin glyph. UI copy qualifies the feature as “手动进行中” / “manual In progress” so it is not confused with DSH's native agent-activity footer. The accessible name, `aria-pressed`, and `title` describe current state and next action. The lit marker includes an accessible label and stops row activation. Reduced motion turns off transitions; no flashing is required.
 - Action controls mirror host geometry: 24px target, compensated margin, 24px transparent background, compact icon, host focus-ring offset. Text labels and aria text come from the Client locale namespace `open-items` (zh/en at minimum).
 - The toast uses `role="alert"`, theme surface/label/border tokens, and a localized close control; it auto-dismisses after a short interval.
 - The detail page (`locale/*.json` → `docs/DETAIL.*.md`) explains functionality, usage, limitations, and the memory/attention-bandwidth benefit in the user's language.

@@ -1,8 +1,8 @@
-# Open Items v0.2.0 — 自动下一步检测验收补充
+# Continue-doings v0.2.0 — 自动下一步检测验收补充
 
 - 追加日期：2026-12-31（用户要求：在 Freehand 复现与发布前，先让悬停卡自动显示 7 天内会话最新回答的待进行任务）
 - 对应规格：[auto-next-step spec](./openspec/specs/session-next-step-suggestions/spec.md)（实现后归档）
-- 版本：`dsh-open-items@0.2.0`
+- 版本：`dsh-continue-doings@0.2.0`
 
 ## 本次调整的成功口径
 
@@ -16,7 +16,7 @@
 | 2 | 有下一步行动 / 等你确认 / 等待外部结果才显示 | 分类器单元测试覆盖 WorkBuddy 型标题+编号步骤、直接二选一提问、英文 `Next steps`；实机 WorkBuddy 命中 | 已验证（自动） |
 | 3 | 已完成 / 无需进一步动作 / 客套式帮助不显示 | 单元测试覆盖“全部完成，无需进一步操作”“不需要你再操作”“没有下一步”“All done. No further action is needed.”“Let me know if you need anything else”“如果需要，我可以继续优化。随时告诉我。”“目前没有需要你确认的事情”“答案就是 42” | 已验证（自动） |
 | 4 | 只扫描最近 7 天、顶层、当前回答 | Scanner 测试覆盖七天内/外、subagent、用户新消息后旧回答抑制、新回答到来恢复、无 `readSurface` 时 observe 回退；实机扫描到 WorkBuddy | 已验证（自动） |
-| 5 | 自动提示只进悬停卡，不额外加行角标、不改手动 Open Items | 自动区块在 `sidebar.session.row.hover` 内独立渲染；客户端契约测试检查无新 leading/trailing 注册；扫描器只读会话日志、不调用 Open Items 存储写接口 | 已验证（代码+实机） |
+| 5 | 自动提示只进悬停卡，不额外加行角标、不改手动 Continue-doings | 自动区块在 `sidebar.session.row.hover` 内独立渲染；客户端契约测试检查无新 leading/trailing 注册；扫描器只读会话日志、不调用 Continue-doings 存储写接口 | 已验证（代码+实机） |
 | 6 | 自动提示刷新独立于手动状态版本 | HTTP 测试覆盖 `suggestionsRevision`；Scanner 测试覆盖回答变更→新增建议且只增派生版本、超出 7 天→消失、未变会话不重读 | 已验证（自动） |
 | 7 | 不影响已有手动能力 | 36 项测试全部通过；插件重载后用户已点亮的“手动进行中”会话状态仍在（存储中两处 `inProgress: true` 保留，未被扫描器修改） | 已验证 |
 

@@ -100,7 +100,7 @@ test('loaded-state normalization drops invalid rows and keeps valid state', () =
   assert.equal(normalized.sessions.empty, undefined)
   assert.throws(
     () => normalizeLoadedState({ version: 99, meta: {}, sessions: {} }),
-    /Unsupported Open Items state version/,
+    /Unsupported Continue-doings state version/,
   )
 })
 

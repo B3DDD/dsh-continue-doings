@@ -30,7 +30,7 @@
     <rect x="48" y="46" width="84" height="10" rx="5" fill="#C9D3E2"/>
     <rect x="48" y="67" width="30" height="6" rx="3" fill="#E3E9F3"/>
 
-    <!-- Manual Open Items row plus lit manual-in-progress lamp -->
+    <!-- Manual Continue-doings row plus lit manual-in-progress lamp -->
     <rect x="45" y="84" width="204" height="30" rx="9" fill="#F8FAFD"/>
     <path d="M64.3 92.2A6.2 6.2 0 1 0 67.5 102.2" stroke="#3B82F6" stroke-width="2.2" stroke-linecap="round"/>
     <circle cx="68.2" cy="92.2" r="1.7" fill="#3B82F6"/>
@@ -70,7 +70,7 @@
     <rect x="302" y="78" width="70" height="8" rx="4" fill="#7F8999"/>
     <rect x="302" y="98" width="288" height="1" fill="#343C4A"/>
 
-    <!-- Manual Open Items section -->
+    <!-- Manual Continue-doings section -->
     <path d="M306 108.5A6.7 6.7 0 1 0 309.4 119" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round"/>
     <circle cx="310.2" cy="108.5" r="1.8" fill="#60A5FA"/>
     <rect x="322" y="109" width="76" height="8" rx="4" fill="#D5DCE8"/>

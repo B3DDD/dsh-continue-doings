@@ -41,19 +41,19 @@ When a conversation's in-progress state is on, its sidebar row SHALL show a non-
 - **THEN** the row keeps showing the lit marker
 
 ### Requirement: Independent from pin, order, and open items
-Turning the in-progress state on or off SHALL NOT pin, unpin, reorder, archive, or unarchive the conversation, and SHALL NOT create, complete, or cancel any Open Item. Pin, unread, pending-interaction, live-activity, and Open Items states SHALL remain independently representable and SHALL NOT be changed by the in-progress toggle.
+Turning the in-progress state on or off SHALL NOT pin, unpin, reorder, archive, or unarchive the conversation, and SHALL NOT create, complete, or cancel any Open Item. Pin, unread, pending-interaction, live-activity, and Continue-doings states SHALL remain independently representable and SHALL NOT be changed by the in-progress toggle.
 
 #### Scenario: No reordering
 - **WHEN** the user lights a conversation that is not pinned
 - **THEN** the conversation keeps its pin membership and list position
 
-#### Scenario: Open Items unaffected
+#### Scenario: Continue-doings unaffected
 - **WHEN** a conversation has open items and the user lights or extinguishes the in-progress lamp
-- **THEN** the open items and the Open Items marker remain unchanged
+- **THEN** the open items and the Continue-doings marker remain unchanged
 
 #### Scenario: Both signals coexist
 - **WHEN** a quiet conversation has an open item and is also marked in progress
-- **THEN** the row shows both the leading Open Items marker and the lit in-progress marker before the pin position
+- **THEN** the row shows both the leading Continue-doings marker and the lit in-progress marker before the pin position
 
 ### Requirement: Touch and keyboard access
 On devices without hover, the same in-progress state SHALL be toggleable from the conversation's "…" menu. The hover toggle, its lit state, and the menu action SHALL have localized accessible names; the menu action SHALL dismiss the menu after toggling and return focus according to the host menu contract. Keyboard users SHALL be able to reach and activate the toggle when the row's action strip is visible.

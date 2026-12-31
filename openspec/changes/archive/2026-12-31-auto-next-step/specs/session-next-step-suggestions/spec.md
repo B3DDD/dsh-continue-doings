@@ -55,7 +55,7 @@ The detector SHALL omit answers whose closing section asserts completion or no f
 - **THEN** no automatic suggestion is shown
 
 ### Requirement: Read-only hover-card section
-The automatic suggestion SHALL appear as its own section inside DSH's native hover card with a localized title and an automatic badge. It SHALL show the primary heading when present and a bounded summary, without replacing the host's title, path, time, status line, or the manual Open Items section. It SHALL add no persistent row marker, no interactive controls, and no empty section when absent.
+The automatic suggestion SHALL appear as its own section inside DSH's native hover card with a localized title and an automatic badge. It SHALL show the primary heading when present and a bounded summary, without replacing the host's title, path, time, status line, or the manual Continue-doings section. It SHALL add no persistent row marker, no interactive controls, and no empty section when absent.
 
 #### Scenario: Automatic suggestion on a quiet conversation
 - **WHEN** a hovered conversation has an automatic suggestion and no manual open item
@@ -63,14 +63,14 @@ The automatic suggestion SHALL appear as its own section inside DSH's native hov
 
 #### Scenario: Manual and automatic sections coexist
 - **WHEN** a hovered conversation has both a manual Open Item and an automatic suggestion
-- **THEN** both sections are shown, with manual Open Items first and automatic next step after it
+- **THEN** both sections are shown, with manual Continue-doings first and automatic next step after it
 
 #### Scenario: No suggestion
 - **WHEN** a hovered conversation has no automatic suggestion and no manual open item
-- **THEN** the Open Items slot contributes no content or empty gap
+- **THEN** the Continue-doings slot contributes no content or empty gap
 
 ### Requirement: Background refresh without changing manual state
-The Host SHALL run a background scan at startup and refresh incrementally afterward, using persistence revision/event-count caching where available. Automatic suggestions SHALL be derived state, surfaced with a separate `suggestionsRevision`, and SHALL NOT create, update, complete, persist, or add row markers for manual Open Items. Suggestions SHALL disappear when the conversation leaves the seven-day window or when the latest answer is no longer actionable.
+The Host SHALL run a background scan at startup and refresh incrementally afterward, using persistence revision/event-count caching where available. Automatic suggestions SHALL be derived state, surfaced with a separate `suggestionsRevision`, and SHALL NOT create, update, complete, persist, or add row markers for manual Continue-doings. Suggestions SHALL disappear when the conversation leaves the seven-day window or when the latest answer is no longer actionable.
 
 #### Scenario: Answer changes
 - **WHEN** a conversation's latest answer changes from completed text to a next-step message
@@ -80,6 +80,6 @@ The Host SHALL run a background scan at startup and refresh incrementally afterw
 - **WHEN** a conversation's last activity moves outside the seven-day window
 - **THEN** its automatic suggestion disappears on the next scan
 
-#### Scenario: Manual Open Items remain untouched
+#### Scenario: Manual Continue-doings remain untouched
 - **WHEN** automatic scanning runs or an automatic suggestion exists
-- **THEN** the manual Open Items list, manual markers, and the user-controlled in-progress state remain unchanged
+- **THEN** the manual Continue-doings list, manual markers, and the user-controlled in-progress state remain unchanged

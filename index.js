@@ -8,7 +8,7 @@ export const name = 'open-items'
 export const inject = ['tools', 'systemPrompt', 'sessionQuery']
 
 /**
- * Host half of Open Items.
+ * Host half of Continue-doings.
  * @param {any} ctx
  * @param {{stateFile?: string}} [config]
  */
@@ -33,7 +33,7 @@ export function apply(ctx, config = {}) {
       name: 'tool:open_items',
       order: 3300,
       text: OPEN_ITEMS_GUIDANCE,
-      retirement: 'The Open Items tool is no longer available. Its guidance no longer applies.',
+      retirement: 'The Continue-doings tool is no longer available. Its guidance no longer applies.',
     })
     const disposeTool = ctx.tools.register(createOpenItemsTool(service))
     return () => {

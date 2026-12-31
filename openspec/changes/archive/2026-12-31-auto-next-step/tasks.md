@@ -9,7 +9,7 @@
 ## 2. HTTP and Client
 
 - [x] 2.1 Extend `/open-items/api` UI responses with `suggestions` and `suggestionsRevision`; verify with the HTTP suggestion fixture test.
-- [x] 2.2 Extend the Client shared store to sanitize suggestions, accept revisions independently, and render the automatic hover-card section after manual Open Items; verify with contract tests and live UI.
+- [x] 2.2 Extend the Client shared store to sanitize suggestions, accept revisions independently, and render the automatic hover-card section after manual Continue-doings; verify with contract tests and live UI.
 - [x] 2.3 Add localized automatic-section title/badge, theme-token styling, and no empty slot when absent; verify with client-contract tests.
 
 ## 3. Live verification and docs

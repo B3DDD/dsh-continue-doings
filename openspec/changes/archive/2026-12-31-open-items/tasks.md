@@ -2,7 +2,7 @@
 
 ## 1. Scaffold and display assets
 
-- [x] 1.1 Create `package.json`, `cordis.patch.yml`, `index.js`, and `lib/` entry structure for bundle `dsh-open-items`; verify with `node --check` and a manifest test that exports, files, and DSH bundle/client metadata are present.
+- [x] 1.1 Create `package.json`, `cordis.patch.yml`, `index.js`, and `lib/` entry structure for bundle `dsh-continue-doings`; verify with `node --check` and a manifest test that exports, files, and DSH bundle/client metadata are present.
 - [x] 1.2 Add `locale/zh.json`, `locale/en.json`, locale detail docs, and an original `icon.svg`; verify every `meta.detail` target exists and product copy explicitly explains the memory and attention-bandwidth benefit.
 - [x] 1.3 Add the one-image detail preview document(s) and verify they contain exactly one local image with alt text; keep usage/limitations in `meta.description`.
 
@@ -21,7 +21,7 @@
 ## 4. Client module and UI
 
 - [x] 4.1 Implement the module-level Client store (`client.js`) to read `/open-items/api/state`, poll only while visible, refresh on focus/visibility, and apply mutation responses; verify store logic with contract/static tests and live network observations.
-- [x] 4.2 Implement the Open Items leading mark, native hover-card section (latest summary, extra count, complete/cancel), and localized error toast; verify with static slot/CSS checks and live hover interaction.
+- [x] 4.2 Implement the Continue-doings leading mark, native hover-card section (latest summary, extra count, complete/cancel), and localized error toast; verify with static slot/CSS checks and live hover interaction.
 - [x] 4.3 Implement the In progress action button between archive and pin, persistent lit trailing marker before the pin marker, and hoverless session-menu fallback; verify slot ids/orders, `aria-pressed`, and live click/keyboard interactions.
 - [x] 4.4 Apply theme-token-only styling, hover-card tokens for the black card, reduced-motion handling, and zh/en locale copy; verify with `node --test tests/client-contract.test.mjs` and visual checks in both themes and languages.
 

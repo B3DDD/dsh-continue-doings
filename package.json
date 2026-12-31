@@ -1,25 +1,25 @@
 {
-  "name": "dsh-open-items",
+  "name": "dsh-continue-doings",
   "version": "0.2.0",
   "type": "module",
-  "description": "记住还没收尾的会话：手动待办、悬停卡自动识别的“最新回答的下一步”，以及置顶旁可点亮的紫色“手动进行中”小灯。Keep unfinished conversations visible in DeepSeek Harness: manual open items, a manual in-progress lamp, and automatic next-step hints from the latest answer.",
+  "description": "把还要继续做的事留在视野里：手动待办、悬停卡自动识别的“最新回答的下一步”，以及置顶旁可点亮的紫色“手动进行中”小灯。Keep what you still need to continue doing in view in DeepSeek Harness: manual pending items, a manual in-progress lamp, and automatic next-step hints from the latest answer.",
   "license": "MIT",
   "author": "B3DDD",
   "icon": "icon.svg",
   "repository": {
     "type": "git",
-    "url": "https://github.com/B3DDD/dsh-open-items.git"
+    "url": "https://github.com/B3DDD/dsh-continue-doings.git"
   },
-  "homepage": "https://github.com/B3DDD/dsh-open-items#readme",
+  "homepage": "https://github.com/B3DDD/dsh-continue-doings#readme",
   "bugs": {
-    "url": "https://github.com/B3DDD/dsh-open-items/issues"
+    "url": "https://github.com/B3DDD/dsh-continue-doings/issues"
   },
   "keywords": [
     "deepseek",
     "deepseek-harness",
     "dsh",
     "dsh-plugin",
-    "open-items",
+    "continue-doings",
     "attention",
     "memory",
     "next-step",

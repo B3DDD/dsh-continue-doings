@@ -10,7 +10,7 @@ const json = async (relative) => JSON.parse(await read(relative))
 
 test('package manifest exports the Host, Client, locale, icon, and bundle patch', async () => {
   const pkg = await json('package.json')
-  assert.equal(pkg.name, 'dsh-open-items')
+  assert.equal(pkg.name, 'dsh-continue-doings')
   assert.equal(pkg.type, 'module')
   assert.equal(pkg.exports['.'], './index.js')
   assert.equal(pkg.exports['./client'], './client.js')
@@ -23,7 +23,7 @@ test('package manifest exports the Host, Client, locale, icon, and bundle patch'
   for (const required of ['index.js', 'lib', 'client.js', 'cordis.patch.yml', 'locale/*.json', 'docs', 'icon.svg', 'README.md']) {
     assert.ok(pkg.files.includes(required), `files should include ${required}`)
   }
-  assert.match(await read('cordis.patch.yml'), /id: open-items[\s\S]*name: dsh-open-items/)
+  assert.match(await read('cordis.patch.yml'), /id: open-items[\s\S]*name: dsh-continue-doings/)
   assert.match(await read('index.js'), /export function apply\(ctx, config = \{\}\)/)
   assert.match(await read('index.js'), /export const inject = \['tools', 'systemPrompt', 'sessionQuery'\]/)
 })
@@ -31,8 +31,8 @@ test('package manifest exports the Host, Client, locale, icon, and bundle patch'
 test('locale metadata carries the product promise and attention/memory benefit', async () => {
   const en = await json('locale/en.json')
   const zh = await json('locale/zh.json')
-  assert.equal(en.meta.title, 'Open Items')
-  assert.equal(zh.meta.title, 'Open Items')
+  assert.equal(en.meta.title, 'Continue-doings')
+  assert.equal(zh.meta.title, 'Continue-doings')
   assert.match(en.meta.description, /attention bandwidth/i)
   assert.match(en.meta.description, /memory/i)
   assert.match(en.meta.description, /not uploaded|not.*network|locally/i)

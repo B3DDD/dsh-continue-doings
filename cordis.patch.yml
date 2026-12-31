@@ -1,4 +1,4 @@
 - insert:
     - id: open-items
-      name: dsh-open-items
+      name: dsh-continue-doings
       config: {}
