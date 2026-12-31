@@ -1,0 +1,13 @@
+# Each non-comment line is one independent fixture command.
+node --test --test-isolation=none tests/store.test.mjs
+node --test --test-isolation=none tests/service.test.mjs
+node --test --test-isolation=none tests/http.test.mjs
+node --test --test-isolation=none tests/tool.test.mjs
+node --test --test-isolation=none tests/next-step.test.mjs
+node --test --test-isolation=none tests/integration.test.mjs
+node --test --test-isolation=none tests/manifest.test.mjs
+node --test --test-isolation=none tests/client-contract.test.mjs
+node --check index.js && node --check client.js && node --check lib/model.js && node --check lib/store.js && node --check lib/service.js && node --check lib/http.js && node --check lib/tool.js && node --check lib/next-step.js
+node -e "const fs=require('fs'); for (const p of ['package.json','cordis.patch.yml','locale/en.json','locale/zh.json','docs/DETAIL.md','docs/DETAIL.zh.md','docs/preview.svg','icon.svg','README.md']) if(!fs.existsSync(p)) process.exit(1); const pkg=JSON.parse(fs.readFileSync('package.json','utf8')); const en=JSON.parse(fs.readFileSync('locale/en.json','utf8')); const zh=JSON.parse(fs.readFileSync('locale/zh.json','utf8')); if(!/attention bandwidth/i.test(en.meta.description)||!/注意力带宽/.test(zh.meta.description)) process.exit(1);"
+openspec validate --specs --strict
+node --test --test-isolation=none tests/*.test.mjs

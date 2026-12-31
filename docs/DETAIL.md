@@ -1,0 +1,1 @@
+![Sidebar conversation rows with Open Items and manual-in-progress markers, and a native hover card showing both the latest manual item and the automatically detected next step from the latest answer](preview.svg)

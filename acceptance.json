@@ -1,0 +1,68 @@
+{
+  "time": "2026-12-31T16:24:40",
+  "passed": 12,
+  "total": 12,
+  "rate": 1.0,
+  "items": [
+    {
+      "cmd": "node --test --test-isolation=none tests/store.test.mjs",
+      "ok": true,
+      "code": 0
+    },
+    {
+      "cmd": "node --test --test-isolation=none tests/service.test.mjs",
+      "ok": true,
+      "code": 0
+    },
+    {
+      "cmd": "node --test --test-isolation=none tests/http.test.mjs",
+      "ok": true,
+      "code": 0
+    },
+    {
+      "cmd": "node --test --test-isolation=none tests/tool.test.mjs",
+      "ok": true,
+      "code": 0
+    },
+    {
+      "cmd": "node --test --test-isolation=none tests/next-step.test.mjs",
+      "ok": true,
+      "code": 0
+    },
+    {
+      "cmd": "node --test --test-isolation=none tests/integration.test.mjs",
+      "ok": true,
+      "code": 0
+    },
+    {
+      "cmd": "node --test --test-isolation=none tests/manifest.test.mjs",
+      "ok": true,
+      "code": 0
+    },
+    {
+      "cmd": "node --test --test-isolation=none tests/client-contract.test.mjs",
+      "ok": true,
+      "code": 0
+    },
+    {
+      "cmd": "node --check index.js && node --check client.js && node --check lib/model.js && node --check lib/store.js && node --check lib/service.js && node --check lib/http.js && node --check lib/tool.js && node --check lib/next-step.js",
+      "ok": true,
+      "code": 0
+    },
+    {
+      "cmd": "node -e \"const fs=require('fs'); for (const p of ['package.json','cordis.patch.yml','locale/en.json','locale/zh.json','docs/DETAIL.md','docs/DETAIL.zh.md','docs/preview.svg','icon.svg','README.md']) if(!fs.existsSync(p)) process.exit(1); const pkg=JSON.parse(fs.readFileSync('package.json','utf8')); const en=JSON.parse(fs.readFileSync('locale/en.json','utf8')); const zh=JSON.parse(fs.readFileSync('locale/zh.json','utf8')); if(!/attention bandwidth/i.test(en.meta.description)||!/注意力带宽/.test(zh.meta.description)) process.exit(1);\"",
+      "ok": true,
+      "code": 0
+    },
+    {
+      "cmd": "openspec validate --specs --strict",
+      "ok": true,
+      "code": 0
+    },
+    {
+      "cmd": "node --test --test-isolation=none tests/*.test.mjs",
+      "ok": true,
+      "code": 0
+    }
+  ]
+}
